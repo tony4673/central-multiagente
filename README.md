@@ -3,26 +3,26 @@
 Equipe de 4 agentes IA (Planejador, Developer, Reviewer, Tester) que trabalham
 em conjunto dentro do OpenCode. O Planejador divide o pedido em tarefas, o
 Developer executa, o Reviewer aprova ou reprova, e o Tester usa o programa no
-fim. Nao tem codigo de aplicacao: sao regras + prompts + 1 plugin.
+fim. Não tem código de aplicação: são regras + prompts + 1 plugin.
 
 ## Como funciona
 
-1. Voce pede algo ao **Planejador** (sessao com agente `planejador`).
-2. Planejador divide em tarefas com criterio de pronto e espera seu OK.
+1. Você pede algo ao **Planejador** (sessão com agente `planejador`).
+2. Planejador divide em tarefas com critério de pronto e espera seu OK.
 3. Com OK, chama o **Developer** (via ferramenta `conversar`) com uma tarefa por vez.
-4. Developer edita codigo, roda testes, atualiza `ESTADO.md` e responde.
-5. Planejador chama o **Reviewer** (le o diff, responde APROVADO ou REPROVADO). Reprovado volta ao Developer (max 3 tentativas).
+4. Developer edita código, roda testes, atualiza `ESTADO.md` e responde.
+5. Planejador chama o **Reviewer** (lê o diff, responde APROVADO ou REPROVADO). Reprovado volta ao Developer (máx. 3 tentativas).
 6. No fim, chama o **Tester** (usa o programa e relata passos, esperado e obtido).
-7. Planejador responde ao usuario com o resultado.
+7. Planejador responde ao usuário com o resultado.
 
-## Papeis
+## Papéis
 
 | Papel | Arquivo | O que faz |
 | --- | --- | --- |
-| Planejador | `.opencode/agents/planejador.md` | Divide, espera OK, chama agentes. Nao programa. |
-| Developer | `.opencode/agents/developer.md` | Unico que edita codigo. Roda testes, atualiza ESTADO.md. |
-| Reviewer | `.opencode/agents/reviewer.md` | Le diff, pode rodar testes, responde APROVADO/REPROVADO. Nao corrige. |
-| Tester | `.opencode/agents/tester.md` | Usa o programa no fim, relata passos/esperado/obtido. Nao corrige. |
+| Planejador | `.opencode/agents/planejador.md` | Divide, espera OK, chama agentes. Não programa. |
+| Developer | `.opencode/agents/developer.md` | Único que edita código. Roda testes, atualiza ESTADO.md. |
+| Reviewer | `.opencode/agents/reviewer.md` | Lê diff, pode rodar testes, responde APROVADO/REPROVADO. Não corrige. |
+| Tester | `.opencode/agents/tester.md` | Usa o programa no fim, relata passos/esperado/obtido. Não corrige. |
 
 ## Requisitos
 
@@ -40,24 +40,24 @@ fim. Nao tem codigo de aplicacao: sao regras + prompts + 1 plugin.
    - `.opencode/agents/tester.md`
    - `.opencode/plugins/central/index.ts`
 
-2. Edite `AGENTS.md`: crie 4 sessoes no OpenCode (uma para cada papel) e anote os IDs na tabela de sessoes.
+2. Edite `AGENTS.md`: crie 4 sessões no OpenCode (uma para cada papel) e anote os IDs na tabela de sessões.
 
-3. Edite `ESTADO.md`: limpe o historico, deixe "Tarefa atual: nenhuma" e "Proximo passo: aguardando pedido".
+3. Edite `ESTADO.md`: limpe o histórico, deixe "Tarefa atual: nenhuma" e "Próximo passo: aguardando pedido".
 
-4. Ajuste o `AGENTS.md` se o projeto tiver regras especificas (stack, comandos de teste, etc.).
+4. Ajuste o `AGENTS.md` se o projeto tiver regras específicas (stack, comandos de teste, etc.).
 
 5. Abra 5 abas no OpenCode apontando para a pasta do projeto:
-   - 1 aba com agente `build` (Central, configuracao)
+   - 1 aba com agente `build` (Central, configuração)
    - 4 abas com os agentes `planejador`, `developer`, `reviewer`, `tester`
 
-6. O plugin `conversar` sera carregado automaticamente (esta em `.opencode/plugins/central/`).
+6. O plugin `conversar` será carregado automaticamente (está em `.opencode/plugins/central/`).
 
 ## Estrutura de arquivos
 
 ```
 projeto/
   AGENTS.md                          # regras da equipe
-  ESTADO.md                          # estado curto (tarefa, feito, decisoes)
+  ESTADO.md                          # estado curto (tarefa, feito, decisões)
   .opencode/
     agents/
       planejador.md                  # prompt do Planejador
@@ -71,21 +71,16 @@ projeto/
 
 ## Ferramenta conversar
 
-O plugin registra a ferramenta `conversar(sessionID, mensagem, tempoLimiteSegundos?)` que permite ao Planejador enviar mensagens para outras sessoes e esperar a resposta. Se a sessao de destino estiver ocupada, a mensagem entra na fila (nao interrompe). Recusa mensagem para a propria sessao e ciclos de espera.
+O plugin registra a ferramenta `conversar(sessionID, mensagem, tempoLimiteSegundos?)` que permite ao Planejador enviar mensagens para outras sessões e esperar a resposta. Se a sessão de destino estiver ocupada, a mensagem entra na fila (não interrompe). Recusa mensagem para a própria sessão e ciclos de espera.
 
 ## Regras importantes
 
 - Nunca push.
 - Nunca afrouxar teste.
-- Maximo de 3 tentativas por tarefa; ao atingir o limite, pare e chame o usuario.
-- So o Planejador usa `conversar`; os outros apenas respondem.
-- Apos compactacao, releia AGENTS.md e ESTADO.md.
+- Máximo de 3 tentativas por tarefa; ao atingir o limite, pare e chame o usuário.
+- Só o Planejador usa `conversar`; os outros apenas respondem.
+- Após compactação, releia AGENTS.md e ESTADO.md.
 
-## Requisitos
+## Licença
 
-- OpenCode v2.x
-- Um modelo de IA configurado (gratuito ou pago)
-
-## Licenca
-
-Uso livre. Adapte conforme necessidade.
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
