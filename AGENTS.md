@@ -6,10 +6,10 @@ As regras deste arquivo valem para as quatro sessões da equipe: Planejador, Dev
 
 | Papel | Aba | sessionID |
 | --- | --- | --- |
-| Planejador | Planejador | ses_d4659a114ffe9utT29P0IOMNE5 |
-| Developer | Developer | ses_d4659a078ffeuzm7RA188JI0oS |
-| Reviewer | Reviewer | ses_d46599fe0ffeyM5FtHLBxhHTHr |
-| Tester | Tester | ses_d46599f47ffeN64tWn74RlKYpU |
+| Planejador | Planejador | <id da sessao do Planejador> |
+| Developer | Developer | <id da sessao do Developer> |
+| Reviewer | Reviewer | <id da sessao do Reviewer> |
+| Tester | Tester | <id da sessao do Tester> |
 
 ## Regras para todos
 
